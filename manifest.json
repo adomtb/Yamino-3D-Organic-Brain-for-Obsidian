@@ -1,0 +1,10 @@
+{
+  "id": "yamino",
+  "name": "Yamino",
+  "version": "1.0.0",
+  "minAppVersion": "1.5.0",
+  "description": "Yamino (闇脳) — Transforme votre coffre Obsidian en un cerveau 3D organique, bioluminescent et vivant.",
+  "author": "Yami",
+  "authorUrl": "",
+  "isDesktopOnly": true
+}

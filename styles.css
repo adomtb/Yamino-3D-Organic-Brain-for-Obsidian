@@ -1,0 +1,479 @@
+/* Yamino (闇脳) — 3D Organic Brain Plugin Styles */
+
+.yamino-view-content {
+  padding: 0 !important;
+  overflow: hidden !important;
+  position: relative;
+  background: transparent !important;
+}
+
+.yamino-root {
+  --yamino-bg: #05050a;
+  --yamino-accent: #7c5cff;
+  --yamino-glow: rgba(124, 92, 255, 0.22);
+
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: transparent;
+  outline: none;
+  user-select: none;
+  font-family: var(--font-interface, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+}
+
+.yamino-root.yamino-opaque-bg {
+  background-color: var(--yamino-bg);
+}
+
+.yamino-canvas-host {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+}
+
+.yamino-canvas-host canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  background: transparent !important;
+}
+
+/* Shared HUD transitions */
+.yamino-hud {
+  transition: opacity 0.28s ease, transform 0.28s ease;
+  z-index: 10;
+}
+
+.yamino-root.yamino-zen .yamino-hud {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-4px);
+}
+
+/* Top-Left Brand + Search */
+.yamino-hud-top-left {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 260px;
+}
+
+.yamino-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.yamino-brand-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(12, 12, 20, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+  color: rgba(244, 244, 250, 0.92);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.yamino-brand-kanji {
+  color: var(--yamino-accent);
+  font-weight: 700;
+  text-shadow: 0 0 10px var(--yamino-glow);
+}
+
+.yamino-stats-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(12, 12, 20, 0.52);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(10px);
+  color: rgba(210, 215, 232, 0.72);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.yamino-search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 230px;
+}
+
+.yamino-search-icon {
+  position: absolute;
+  left: 10px;
+  display: inline-flex;
+  color: rgba(210, 215, 232, 0.55);
+  pointer-events: none;
+}
+
+.yamino-search-icon svg {
+  width: 14px;
+  height: 14px;
+}
+
+.yamino-search-input {
+  width: 100%;
+  height: 32px;
+  padding: 0 12px 0 32px !important;
+  border-radius: 999px !important;
+  background: rgba(12, 12, 20, 0.62) !important;
+  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  backdrop-filter: blur(12px);
+  color: rgba(244, 244, 250, 0.94) !important;
+  font-size: 12px !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.yamino-search-input::placeholder {
+  color: rgba(200, 206, 224, 0.45);
+}
+
+.yamino-search-input:focus {
+  outline: none;
+  border-color: var(--yamino-accent) !important;
+  box-shadow: 0 0 0 2px var(--yamino-glow);
+}
+
+.yamino-search-results {
+  display: none;
+  flex-direction: column;
+  width: 248px;
+  max-height: 260px;
+  overflow-y: auto;
+  padding: 5px;
+  border-radius: 12px;
+  background: rgba(11, 11, 19, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+}
+
+.yamino-search-results.is-open {
+  display: flex;
+}
+
+.yamino-search-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 7px 9px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.yamino-search-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.yamino-search-item-text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.yamino-search-item-title {
+  color: rgba(246, 246, 252, 0.94);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.yamino-search-item-sub {
+  color: rgba(196, 202, 222, 0.58);
+  font-size: 10.5px;
+}
+
+.yamino-search-empty {
+  padding: 10px;
+  text-align: center;
+  font-size: 11.5px;
+  color: rgba(200, 206, 224, 0.55);
+}
+
+/* Top-Right Action Pill Bar */
+.yamino-hud-top-right {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(12, 12, 20, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(12px);
+}
+
+.yamino-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: rgba(220, 225, 240, 0.72);
+  cursor: pointer;
+  box-shadow: none !important;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+
+.yamino-icon-btn svg {
+  width: 15px;
+  height: 15px;
+}
+
+.yamino-icon-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.yamino-icon-btn.is-active {
+  background: var(--yamino-glow);
+  color: var(--yamino-accent);
+}
+
+/* Zen Mode Exit Pill */
+.yamino-zen-exit-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 20;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(10, 10, 18, 0.55);
+  backdrop-filter: blur(10px);
+  color: rgba(235, 238, 248, 0.8);
+  font-size: 11px;
+  cursor: pointer;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, background 0.2s ease;
+}
+
+.yamino-zen-exit-btn svg {
+  width: 13px;
+  height: 13px;
+}
+
+.yamino-root.yamino-zen .yamino-zen-exit-btn {
+  opacity: 0.18;
+  pointer-events: auto;
+}
+
+.yamino-root.yamino-zen .yamino-zen-exit-btn:hover {
+  opacity: 0.95;
+  background: rgba(18, 18, 30, 0.85);
+}
+
+/* Bottom-Left Compact Lobe Legend */
+.yamino-legend {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  max-width: 340px;
+  pointer-events: none;
+}
+
+.yamino-legend-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(12, 12, 20, 0.52);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(8px);
+  color: rgba(220, 224, 238, 0.78);
+  font-size: 10.5px;
+}
+
+/* Bottom-Center Timelapse ("Genèse") Scrubber Bar */
+.yamino-timelapse-bar {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%) translateY(16px);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: min(480px, calc(100% - 32px));
+  padding: 9px 14px;
+  border-radius: 16px;
+  background: rgba(11, 11, 20, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.yamino-timelapse-bar.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+.yamino-root.yamino-zen .yamino-timelapse-bar {
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+.yamino-tl-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.06);
+  color: rgba(244, 245, 252, 0.92);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.yamino-tl-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.yamino-tl-btn:hover {
+  background: var(--yamino-glow);
+  border-color: var(--yamino-accent);
+  color: #ffffff;
+}
+
+.yamino-tl-speed-btn {
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--yamino-accent);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.yamino-tl-slider-wrap {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.yamino-tl-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+}
+
+.yamino-tl-date {
+  color: rgba(246, 246, 252, 0.94);
+  font-weight: 600;
+}
+
+.yamino-tl-count {
+  color: rgba(200, 206, 224, 0.65);
+}
+
+.yamino-tl-slider {
+  width: 100%;
+  accent-color: var(--yamino-accent);
+  cursor: pointer;
+}
+
+/* Floating Neuron Hover Tooltip */
+.yamino-tooltip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 25;
+  max-width: 225px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background: rgba(10, 10, 18, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.14s ease;
+}
+
+.yamino-tooltip.is-visible {
+  opacity: 1;
+}
+
+.yamino-tooltip-header {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 3px;
+}
+
+.yamino-tooltip-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.yamino-tooltip-title {
+  color: rgba(250, 250, 255, 0.96);
+  font-size: 12.5px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.yamino-tooltip-meta {
+  color: rgba(196, 202, 222, 0.7);
+  font-size: 11px;
+}
+
+.yamino-tooltip-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.yamino-tooltip-tag {
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: rgba(226, 232, 248, 0.85);
+  font-size: 10px;
+}
