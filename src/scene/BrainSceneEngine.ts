@@ -458,8 +458,8 @@ export class BrainSceneEngine {
 
     this.neuronMaterial = createNeuronMaterial();
     this.neuronMaterial.uniforms.uBreathing.value = this.settings.breathingIntensity;
-    this.neuronMaterial.uniforms.uBirthColor.value.setHex(this.theme.birthColor);
-    this.neuronMaterial.uniforms.uCascadeColor.value.setHex(this.theme.cascadeColor);
+    this.setColorUniform(this.neuronMaterial, "uBirthColor", this.theme.birthColor);
+    this.setColorUniform(this.neuronMaterial, "uCascadeColor", this.theme.cascadeColor);
 
     this.neuronMesh = new THREE.InstancedMesh(sphereGeo, this.neuronMaterial, count);
     this.neuronMesh.instanceMatrix.setUsage(THREE.StaticDrawUsage);
@@ -562,7 +562,9 @@ export class BrainSceneEngine {
     geo.setAttribute("aVisible", this.axonVisibleAttr);
 
     this.axonMaterial = createAxonMaterial(this.settings.linkOpacity);
-    this.axonMaterial.uniforms.uHighlightColor.value.setHex(
+    this.setColorUniform(
+      this.axonMaterial,
+      "uHighlightColor",
       this.theme.linkHighlightColor
     );
 
@@ -660,7 +662,11 @@ export class BrainSceneEngine {
 
     if (themeChanged) {
       if (this.ghostShellMaterial) {
-        this.ghostShellMaterial.uniforms.uColor.value.setHex(this.theme.shellColor);
+        this.setColorUniform(
+          this.ghostShellMaterial,
+          "uColor",
+          this.theme.shellColor
+        );
       }
       if (this.ambientDust) {
         (this.ambientDust.material as THREE.PointsMaterial).color.setHex(
@@ -668,13 +674,21 @@ export class BrainSceneEngine {
         );
       }
       if (this.neuronMaterial) {
-        this.neuronMaterial.uniforms.uBirthColor.value.setHex(this.theme.birthColor);
-        this.neuronMaterial.uniforms.uCascadeColor.value.setHex(
+        this.setColorUniform(
+          this.neuronMaterial,
+          "uBirthColor",
+          this.theme.birthColor
+        );
+        this.setColorUniform(
+          this.neuronMaterial,
+          "uCascadeColor",
           this.theme.cascadeColor
         );
       }
       if (this.axonMaterial) {
-        this.axonMaterial.uniforms.uHighlightColor.value.setHex(
+        this.setColorUniform(
+          this.axonMaterial,
+          "uHighlightColor",
           this.theme.linkHighlightColor
         );
       }
@@ -712,6 +726,17 @@ export class BrainSceneEngine {
 
     if (Math.abs(prev.impulseDensity - next.impulseDensity) > 0.05) {
       this.rebuildImpulses();
+    }
+  }
+
+  private setColorUniform(
+    material: THREE.ShaderMaterial,
+    uniformName: string,
+    hex: number
+  ): void {
+    const val: unknown = material.uniforms[uniformName]?.value;
+    if (val instanceof THREE.Color) {
+      val.setHex(hex);
     }
   }
 
@@ -1119,7 +1144,7 @@ export class BrainSceneEngine {
       if (this.hoveredNodeIndex !== -1) {
         this.hoveredNodeIndex = -1;
         this.recomputeHighlightTargets();
-        this.renderer.domElement.style.cursor = "grab";
+        this.renderer.domElement.classList.remove("is-hovering-neuron");
         this.callbacks.onNodeHover(null, 0, 0);
       }
     };
@@ -1147,7 +1172,6 @@ export class BrainSceneEngine {
     dom.addEventListener("pointerleave", onPointerLeave);
     dom.addEventListener("pointerdown", onPointerDown);
     dom.addEventListener("pointerup", onPointerUp);
-    dom.style.cursor = "grab";
 
     // Store cleanup reference
     this.cleanupPointers = () => {
@@ -1193,7 +1217,7 @@ export class BrainSceneEngine {
   private startLoop(): void {
     const tick = () => {
       if (this.disposed) return;
-      this.animFrameId = requestAnimationFrame(tick);
+      this.animFrameId = window.requestAnimationFrame(tick);
 
       const dt = Math.min(this.clock.getDelta(), 0.05);
       this.elapsedTime += dt;
@@ -1219,7 +1243,7 @@ export class BrainSceneEngine {
         if (hitIdx !== this.hoveredNodeIndex) {
           this.hoveredNodeIndex = hitIdx;
           this.recomputeHighlightTargets();
-          this.renderer.domElement.style.cursor = hitIdx >= 0 ? "pointer" : "grab";
+          this.renderer.domElement.classList.toggle("is-hovering-neuron", hitIdx >= 0);
           if (hitIdx >= 0 && this.graph) {
             this.fireCascadeFromNode(hitIdx, true, 0.85);
             this.callbacks.onNodeHover(
@@ -1257,7 +1281,7 @@ export class BrainSceneEngine {
         this.renderer.render(this.scene, this.camera);
       }
     };
-    this.animFrameId = requestAnimationFrame(tick);
+    this.animFrameId = window.requestAnimationFrame(tick);
   }
 
   private updateNeuronStates(dt: number): void {
@@ -1456,7 +1480,7 @@ export class BrainSceneEngine {
   public dispose(): void {
     this.disposed = true;
     if (this.animFrameId !== null) {
-      cancelAnimationFrame(this.animFrameId);
+      window.cancelAnimationFrame(this.animFrameId);
       this.animFrameId = null;
     }
     this.resizeObserver.disconnect();

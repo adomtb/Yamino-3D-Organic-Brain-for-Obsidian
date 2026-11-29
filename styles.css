@@ -1,10 +1,10 @@
 /* Yamino (闇脳) — 3D Organic Brain Plugin Styles */
 
-.yamino-view-content {
-  padding: 0 !important;
-  overflow: hidden !important;
+.workspace-leaf-content .view-content.yamino-view-content {
+  padding: 0;
+  overflow: hidden;
   position: relative;
-  background: transparent !important;
+  background: transparent;
 }
 
 .yamino-root {
@@ -34,11 +34,16 @@
   background: transparent;
 }
 
-.yamino-canvas-host canvas {
+.yamino-root .yamino-canvas-host canvas {
   display: block;
-  width: 100% !important;
-  height: 100% !important;
-  background: transparent !important;
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  cursor: grab;
+}
+
+.yamino-root .yamino-canvas-host canvas.is-hovering-neuron {
+  cursor: pointer;
 }
 
 /* Shared HUD transitions */
@@ -122,26 +127,26 @@
   height: 14px;
 }
 
-.yamino-search-input {
+.yamino-root .yamino-search-wrap input.yamino-search-input {
   width: 100%;
   height: 32px;
-  padding: 0 12px 0 32px !important;
-  border-radius: 999px !important;
-  background: rgba(12, 12, 20, 0.62) !important;
-  border: 1px solid rgba(255, 255, 255, 0.09) !important;
+  padding: 0 12px 0 32px;
+  border-radius: 999px;
+  background: rgba(12, 12, 20, 0.62);
+  border: 1px solid rgba(255, 255, 255, 0.09);
   backdrop-filter: blur(12px);
-  color: rgba(244, 244, 250, 0.94) !important;
-  font-size: 12px !important;
+  color: rgba(244, 244, 250, 0.94);
+  font-size: 12px;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.yamino-search-input::placeholder {
+.yamino-root .yamino-search-wrap input.yamino-search-input::placeholder {
   color: rgba(200, 206, 224, 0.45);
 }
 
-.yamino-search-input:focus {
+.yamino-root .yamino-search-wrap input.yamino-search-input:focus {
   outline: none;
-  border-color: var(--yamino-accent) !important;
+  border-color: var(--yamino-accent);
   box-shadow: 0 0 0 2px var(--yamino-glow);
 }
 
@@ -219,7 +224,7 @@
   backdrop-filter: blur(12px);
 }
 
-.yamino-icon-btn {
+.yamino-root .yamino-hud-top-right button.yamino-icon-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -231,7 +236,7 @@
   background: transparent;
   color: rgba(220, 225, 240, 0.72);
   cursor: pointer;
-  box-shadow: none !important;
+  box-shadow: none;
   transition: background 0.18s ease, color 0.18s ease;
 }
 
@@ -240,12 +245,12 @@
   height: 15px;
 }
 
-.yamino-icon-btn:hover {
+.yamino-root .yamino-hud-top-right button.yamino-icon-btn:hover {
   background: rgba(255, 255, 255, 0.1);
   color: #ffffff;
 }
 
-.yamino-icon-btn.is-active {
+.yamino-root .yamino-hud-top-right button.yamino-icon-btn.is-active {
   background: var(--yamino-glow);
   color: var(--yamino-accent);
 }
@@ -339,9 +344,10 @@
   transform: translateX(-50%) translateY(0);
 }
 
-.yamino-root.yamino-zen .yamino-timelapse-bar {
-  opacity: 0 !important;
-  pointer-events: none !important;
+.yamino-root.yamino-zen .yamino-timelapse-bar,
+.yamino-root.yamino-zen .yamino-timelapse-bar.is-visible {
+  opacity: 0;
+  pointer-events: none;
 }
 
 .yamino-tl-btn {

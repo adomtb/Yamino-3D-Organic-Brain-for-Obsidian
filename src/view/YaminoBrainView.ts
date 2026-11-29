@@ -81,7 +81,9 @@ export class YaminoBrainView extends ItemView {
       {
         onNodeHover: (node, clientX, clientY) =>
           this.handleNodeHover(node, clientX, clientY),
-        onNodeClick: (node) => this.handleNodeClick(node),
+        onNodeClick: (node) => {
+          void this.handleNodeClick(node);
+        },
       }
     );
 

@@ -21,15 +21,15 @@ export default class YaminoPlugin extends Plugin {
 
     // Command Palette actions
     this.addCommand({
-      id: "open-yamino-brain",
-      name: "Ouvrir le cerveau 3D Yamino (闇脳)",
+      id: "open-brain",
+      name: "Ouvrir le cerveau 3D",
       callback: () => {
         void this.activateView();
       },
     });
 
     this.addCommand({
-      id: "yamino-search-neuron",
+      id: "search-neuron",
       name: "Rechercher un neurone (vol de caméra)",
       callback: async () => {
         const view = await this.activateView();
@@ -38,7 +38,7 @@ export default class YaminoPlugin extends Plugin {
     });
 
     this.addCommand({
-      id: "yamino-toggle-timelapse",
+      id: "toggle-timelapse",
       name: "Basculer le mode Timelapse (Genèse)",
       callback: async () => {
         const view = await this.activateView();
@@ -47,7 +47,7 @@ export default class YaminoPlugin extends Plugin {
     });
 
     this.addCommand({
-      id: "yamino-toggle-zen",
+      id: "toggle-zen",
       name: "Basculer le mode Cinématique / Zen",
       callback: async () => {
         const view = await this.activateView();
@@ -56,7 +56,7 @@ export default class YaminoPlugin extends Plugin {
     });
 
     this.addCommand({
-      id: "yamino-focus-active-note",
+      id: "focus-active-note",
       name: "Centrer le cerveau 3D sur la note active",
       callback: async () => {
         const activeFile = this.app.workspace.getActiveFile();
@@ -89,12 +89,13 @@ export default class YaminoPlugin extends Plugin {
       });
     }
 
-    workspace.revealLeaf(leaf);
+    await workspace.revealLeaf(leaf);
     return leaf.view instanceof YaminoBrainView ? leaf.view : null;
   }
 
   public async loadSettings(): Promise<void> {
-    this.settings = Object.assign({}, DEFAULT_SETTINGS, await this.loadData());
+    const saved = (await this.loadData()) as Partial<YaminoSettings> | null;
+    this.settings = Object.assign({}, DEFAULT_SETTINGS, saved ?? {});
   }
 
   public async saveSettings(requiresGraphRebuild = false): Promise<void> {

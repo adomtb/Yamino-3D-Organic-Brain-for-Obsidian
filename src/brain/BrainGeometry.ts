@@ -143,7 +143,7 @@ export function constrainToBrainVolume(
   maxShellRatio = 0.94,
   scale = BRAIN_SCALE
 ): void {
-  const { r, side, centerX, rx, ry, rz } = brainNormalizedRadius(
+  const { r, side, centerX } = brainNormalizedRadius(
     pos.x,
     pos.y,
     pos.z,

@@ -12,17 +12,22 @@ export class YaminoSettingTab extends PluginSettingTab {
   }
 
   public display(): void {
+    this.renderSettings();
+  }
+
+  private renderSettings(): void {
     const { containerEl } = this;
     containerEl.empty();
 
-    containerEl.createEl("h2", { text: "Yamino (闇脳) — Cerveau 3D" });
-    containerEl.createEl("p", {
-      cls: "setting-item-description",
-      text: "Personnalisez l'apparence bioluminescente, l'enveloppe cérébrale et les animations de votre cerveau numérique. Les changements s'appliquent en temps réel.",
-    });
+    new Setting(containerEl)
+      .setName("Cerveau 3D")
+      .setDesc(
+        "Personnalisez l'apparence bioluminescente, l'enveloppe cérébrale et les animations de votre cerveau numérique. Les changements s'appliquent en temps réel."
+      )
+      .setHeading();
 
     // --- Section: Direction artistique & Thème ---
-    containerEl.createEl("h3", { text: "Direction artistique" });
+    new Setting(containerEl).setName("Direction artistique").setHeading();
 
     new Setting(containerEl)
       .setName("Thème visuel")
@@ -41,7 +46,7 @@ export class YaminoSettingTab extends PluginSettingTab {
     new Setting(containerEl)
       .setName("Fond transparent")
       .setDesc(
-        "Rend l'arrière-plan WebGL transparent pour laisser apparaître le fond de votre thème Obsidian."
+        "Rend l'arrière-plan WebGL transparent pour laisser apparaître le fond de votre thème actuel."
       )
       .addToggle((toggle) => {
         toggle
@@ -76,7 +81,6 @@ export class YaminoSettingTab extends PluginSettingTab {
         slider
           .setLimits(0, 100, 1)
           .setValue(this.plugin.settings.brainShellOpacity)
-          .setDynamicTooltip()
           .onChange(async (val) => {
             this.plugin.settings.brainShellOpacity = val;
             await this.plugin.saveSettings(false);
@@ -84,7 +88,7 @@ export class YaminoSettingTab extends PluginSettingTab {
       });
 
     // --- Section: Effets lumineux & Neurones ---
-    containerEl.createEl("h3", { text: "Bioluminescence & Réseau" });
+    new Setting(containerEl).setName("Bioluminescence & réseau").setHeading();
 
     new Setting(containerEl)
       .setName("Intensité du Bloom (halo néon)")
@@ -93,7 +97,6 @@ export class YaminoSettingTab extends PluginSettingTab {
         slider
           .setLimits(0, 2.2, 0.05)
           .setValue(this.plugin.settings.bloomStrength)
-          .setDynamicTooltip()
           .onChange(async (val) => {
             this.plugin.settings.bloomStrength = val;
             await this.plugin.saveSettings(false);
@@ -107,7 +110,6 @@ export class YaminoSettingTab extends PluginSettingTab {
         slider
           .setLimits(0.5, 2.0, 0.05)
           .setValue(this.plugin.settings.nodeScale)
-          .setDynamicTooltip()
           .onChange(async (val) => {
             this.plugin.settings.nodeScale = val;
             await this.plugin.saveSettings(false);
@@ -121,7 +123,6 @@ export class YaminoSettingTab extends PluginSettingTab {
         slider
           .setLimits(0.05, 0.85, 0.02)
           .setValue(this.plugin.settings.linkOpacity)
-          .setDynamicTooltip()
           .onChange(async (val) => {
             this.plugin.settings.linkOpacity = val;
             await this.plugin.saveSettings(false);
@@ -141,7 +142,9 @@ export class YaminoSettingTab extends PluginSettingTab {
       });
 
     // --- Section: Impulsions & Vie du Cerveau ---
-    containerEl.createEl("h3", { text: "Impulsions synaptiques & Animations" });
+    new Setting(containerEl)
+      .setName("Impulsions synaptiques & animations")
+      .setHeading();
 
     new Setting(containerEl)
       .setName("Vitesse des impulsions")
@@ -150,7 +153,6 @@ export class YaminoSettingTab extends PluginSettingTab {
         slider
           .setLimits(0, 2.5, 0.05)
           .setValue(this.plugin.settings.impulseSpeed)
-          .setDynamicTooltip()
           .onChange(async (val) => {
             this.plugin.settings.impulseSpeed = val;
             await this.plugin.saveSettings(false);
@@ -164,7 +166,6 @@ export class YaminoSettingTab extends PluginSettingTab {
         slider
           .setLimits(0.1, 1.8, 0.05)
           .setValue(this.plugin.settings.impulseDensity)
-          .setDynamicTooltip()
           .onChange(async (val) => {
             this.plugin.settings.impulseDensity = val;
             await this.plugin.saveSettings(false);
@@ -178,7 +179,6 @@ export class YaminoSettingTab extends PluginSettingTab {
         slider
           .setLimits(0, 2.0, 0.1)
           .setValue(this.plugin.settings.breathingIntensity)
-          .setDynamicTooltip()
           .onChange(async (val) => {
             this.plugin.settings.breathingIntensity = val;
             await this.plugin.saveSettings(false);
@@ -200,7 +200,7 @@ export class YaminoSettingTab extends PluginSettingTab {
       });
 
     // --- Section: Caméra ---
-    containerEl.createEl("h3", { text: "Caméra & Navigation" });
+    new Setting(containerEl).setName("Caméra & navigation").setHeading();
 
     new Setting(containerEl)
       .setName("Rotation lente automatique")
@@ -221,7 +221,6 @@ export class YaminoSettingTab extends PluginSettingTab {
         slider
           .setLimits(0.05, 1.5, 0.05)
           .setValue(this.plugin.settings.autoRotateSpeed)
-          .setDynamicTooltip()
           .onChange(async (val) => {
             this.plugin.settings.autoRotateSpeed = val;
             await this.plugin.saveSettings(false);
@@ -230,12 +229,12 @@ export class YaminoSettingTab extends PluginSettingTab {
 
     new Setting(containerEl)
       .setName("Réinitialiser les paramètres")
-      .setDesc("Restaure les valeurs par défaut de Yamino.")
+      .setDesc("Restaure les valeurs par défaut.")
       .addButton((btn) => {
         btn.setButtonText("Réinitialiser").onClick(async () => {
           this.plugin.settings = { ...DEFAULT_SETTINGS };
           await this.plugin.saveSettings(true);
-          this.display();
+          this.renderSettings();
         });
       });
   }

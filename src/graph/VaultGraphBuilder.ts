@@ -187,9 +187,9 @@ export class VaultGraphBuilder {
       }
     }
 
-    const fmTags = cache.frontmatter?.tags ?? cache.frontmatter?.tag;
+    const fmTags: unknown = cache.frontmatter?.tags ?? cache.frontmatter?.tag;
     if (Array.isArray(fmTags)) {
-      for (const t of fmTags) {
+      for (const t of fmTags as unknown[]) {
         if (typeof t === "string") {
           const clean = t.replace(/^#/, "").split("/")[0].trim();
           if (clean) set.add(`#${clean}`);
@@ -209,7 +209,8 @@ export class VaultGraphBuilder {
     const cache = this.app.metadataCache.getFileCache(file);
     const fm = cache?.frontmatter;
     if (fm) {
-      const raw = fm.created ?? fm.created_at ?? fm.date ?? fm["date-creation"];
+      const raw: unknown =
+        fm.created ?? fm.created_at ?? fm.date ?? fm["date-creation"];
       if (typeof raw === "string" || typeof raw === "number") {
         const parsed = Date.parse(String(raw));
         if (!Number.isNaN(parsed) && parsed > 0) {
