@@ -53,7 +53,7 @@
 
 ### Build from Source
 ```bash
-git clone <your-repo-url> yamino
+git clone https://github.com/adomtb/Yamino-3D-Organic-Brain-for-Obsidian.git yamino
 cd yamino
 npm install
 npm run build
